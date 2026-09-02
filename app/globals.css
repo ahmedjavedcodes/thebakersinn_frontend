@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffaf3;
+  --foreground: #2b1810;
+  --surface: #ffffff;
+  --surface-muted: #fdf1e2;
+  --border: #eddfc9;
+  --primary: #b5651d;
+  --primary-hover: #96521a;
+  --primary-foreground: #fffaf3;
+  --accent: #c9862f;
+  --muted-foreground: #7a6650;
+  --danger: #b3261e;
+  --danger-hover: #932019;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-fraunces);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Keeps the page clickable while a view transition's screenshot overlay is
+   playing — see node_modules/next/dist/docs/01-app/02-guides/view-transitions.md. */
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Products page "Filters" panel — progressive enhancement: browsers that
+   support @starting-style/allow-discrete get a soft reveal, others just get
+   the native instant <details> toggle. */
+.filter-panel {
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    display 0.18s allow-discrete;
+}
+details:not([open]) > .filter-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.98);
+}
+@starting-style {
+  details[open] > .filter-panel {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@keyframes added-pulse {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-added-pulse {
+  animation: added-pulse 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-panel,
+  .animate-added-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}
